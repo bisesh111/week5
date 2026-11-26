@@ -1,0 +1,157 @@
+:root {
+  --bg: #121213;
+  --text: #ffffff;
+  --border-empty: #3a3a3c;
+  --border-filled: #565758;
+  --green: #538d4e;
+  --yellow: #b59f3b;
+  --gray: #3a3a3c;
+  --key-bg: #818384;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+.app {
+  max-width: 500px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 8px 16px;
+}
+
+.header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-empty);
+  padding: 12px 4px;
+}
+.header h1 { margin: 0; font-size: 1.9rem; letter-spacing: 0.2em; }
+.new-game, .play-again {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-filled);
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.new-game:hover, .play-again:hover { background: #2a2a2c; }
+.play-again { margin-top: 12px; }
+
+.toast-area { height: 44px; display: flex; align-items: center; justify-content: center; }
+.toast {
+  background: #fff;
+  color: #000;
+  font-weight: bold;
+  padding: 8px 14px;
+  border-radius: 4px;
+}
+
+/* Board */
+.board {
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  gap: 5px;
+  margin: 8px 0 20px;
+}
+.row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+
+.tile {
+  width: 62px;
+  height: 62px;
+  border: 2px solid var(--border-empty);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  user-select: none;
+}
+.tile.filled { border-color: var(--border-filled); animation: pop 100ms; }
+
+/* Conditional status classes (applied from the evaluation matrix) */
+.tile.correct { background: var(--green); border-color: var(--green); }
+.tile.present { background: var(--yellow); border-color: var(--yellow); }
+.tile.absent  { background: var(--gray);   border-color: var(--gray); }
+
+.tile.flip { animation: flip 500ms ease both; }
+
+@keyframes pop {
+  0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); }
+}
+@keyframes flip {
+  0%   { transform: rotateX(0); background: transparent; }
+  49%  { transform: rotateX(90deg); background: transparent; }
+  50%  { transform: rotateX(90deg); }
+  100% { transform: rotateX(0); }
+}
+.row.shake { animation: shake 400ms; }
+@keyframes shake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-6px); }
+  40%, 60% { transform: translateX(6px); }
+}
+
+/* Keyboard */
+.keyboard { width: 100%; display: flex; flex-direction: column; gap: 6px; }
+.keyboard-row { display: flex; justify-content: center; gap: 6px; }
+.key {
+  flex: 1;
+  max-width: 43px;
+  height: 58px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--key-bg);
+  color: var(--text);
+  font-weight: bold;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.key.wide { max-width: 65px; font-size: 0.75rem; }
+.key.correct { background: var(--green); }
+.key.present { background: var(--yellow); }
+.key.absent  { background: var(--gray); }
+.key:active { opacity: 0.8; }
+
+/* Modal */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 10;
+}
+.modal {
+  background: #1e1e20;
+  border: 1px solid var(--border-filled);
+  border-radius: 8px;
+  padding: 24px 32px;
+  text-align: center;
+  min-width: 280px;
+}
+.modal h2 { margin-top: 0; }
+.modal .reveal { color: var(--green); font-size: 1.6rem; letter-spacing: 0.15em; }
+.modal-actions { display: flex; gap: 10px; justify-content: center; margin-top: 16px; }
+.modal-actions button {
+  padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: bold;
+  background: transparent; color: var(--text); border: 1px solid var(--border-filled);
+}
+.modal-actions .primary { background: var(--green); border-color: var(--green); }
+
+@media (max-width: 420px) {
+  .tile { width: 54px; height: 54px; font-size: 1.7rem; }
+  .key { height: 52px; }
+}
